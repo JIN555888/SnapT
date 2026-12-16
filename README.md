@@ -213,6 +213,11 @@ SnapTranslate 자체는 MIT License 로 배포합니다 — Copyright © 2026 �
 
 ## 릴리즈 노트
 
+### 1.4.1
+
+- 저장소 주소를 [JIN555888/SnapT](https://github.com/JIN555888/SnapT) 로 옮김. 업데이트 확인과 내려받기가 새 주소를 씀
+- README: 다른 언어 읽게 하기 안내를 짧게 정리
+
 ### 1.4.0
 
 **기능**
