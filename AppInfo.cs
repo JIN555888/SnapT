@@ -18,7 +18,7 @@ internal static class AppInfo
     /// GitHub 저장소("소유자/저장소 이름"). 업데이트 확인과 정보 화면의 링크에 쓴다.
     /// 비어 있으면 업데이트 확인을 하지 않는다.
     /// </summary>
-    public const string Repo = "JIN555888/SnapTranslate";
+    public const string Repo = "JIN555888/SnapT";
 
     /// <summary>제작자 블로그. 정보 화면에 링크로 보인다</summary>
     public const string BlogUrl = "https://barja.tistory.com";

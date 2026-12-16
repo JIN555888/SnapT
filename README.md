@@ -31,7 +31,7 @@ Neet
 
 ## 설치
 
-1. [최신 버전 내려받기](https://github.com/JIN555888/SnapTranslate/releases/latest)에서 `SnapTranslate-…-win-x64-self-contained.zip` 을 받습니다.
+1. [최신 버전 내려받기](https://github.com/JIN555888/SnapT/releases/latest)에서 `SnapTranslate-…-win-x64-self-contained.zip` 을 받습니다.
 2. 원하는 폴더에 압축을 풉니다.
 3. `SnapTranslate.exe` 를 실행합니다. 화면 오른쪽 아래 트레이에 아이콘이 생깁니다.
 
