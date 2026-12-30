@@ -1,0 +1,207 @@
+/*
+  설정 창 공통 모양(2.0 현대적 어두운 테마: 둥근 카드·넓은 여백·켜고 끄는 스위치).
+  결과 창 색(사용자 설정)과는 따로 둔다.
+  .controls 안의 입력·단추에만 적용해 미리보기(결과 창 모양)에는 섞이지 않게 하고,
+  :where() 로 우선순위를 낮춰 각 컴포넌트의 모양이 이긴다.
+*/
+
+.settings {
+  --back: #141518;
+  --nav: #101114;
+  --card: #1d1f24;
+  --card-line: #2a2d34;
+  --field: #272a31;
+  --field-hover: #30343c;
+  --line: #353943;
+  --text: #eceef2;
+  --sub: #9aa0ad;
+  --accent: #4f8cff;
+  --accent-hover: #689eff;
+  --accent-soft: rgba(79, 140, 255, 0.14);
+  /* 강조 단추 글자: 밝은 파랑 위의 흰 글자는 대비가 모자라(3.2:1) 어두운 글자를 쓴다(5:1 이상) */
+  --accent-text: #101318;
+  --danger: #e84c4c;
+  --radius: 10px;
+  --label-w: 150px;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--back);
+}
+
+:where(.controls) input[type="text"],
+:where(.controls) input[type="password"],
+:where(.controls) input[type="number"],
+:where(.controls) input:not([type]),
+:where(.controls) select {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+:where(.controls) input:hover,
+:where(.controls) select:hover {
+  border-color: #454a56;
+}
+
+:where(.controls) input:focus,
+:where(.controls) select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+:where(.controls) input::placeholder {
+  color: #7d8290;
+}
+
+:where(.controls) select option {
+  background: var(--field);
+  color: var(--text);
+}
+
+:where(.controls) input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.6;
+}
+
+:where(.controls) .btn {
+  box-sizing: border-box;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+:where(.controls) .btn:hover:not(:disabled) {
+  background: var(--field-hover);
+}
+
+:where(.controls) .btn.primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+:where(.controls) .btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+:where(.controls) .btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:where(.controls) .btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* 켜고 끄는 항목: 체크 상자를 스위치 모양으로 그린다(키보드·스크린 리더는 체크 상자 그대로) */
+:where(.controls) .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+:where(.controls) .check input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: #3a3e48;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+:where(.controls) .check input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d7dae0;
+  transition: transform 0.15s;
+}
+
+:where(.controls) .check input[type="checkbox"]:checked {
+  background: var(--accent);
+}
+
+:where(.controls) .check input[type="checkbox"]:checked::after {
+  background: #fff;
+  transform: translateX(14px);
+}
+
+/* 움직임 줄이기를 켰으면 스위치·단추 전환 효과를 쓰지 않는다 */
+@media (prefers-reduced-motion: reduce) {
+  :where(.controls) .btn,
+  :where(.controls) .check input[type="checkbox"],
+  :where(.controls) .check input[type="checkbox"]::after {
+    transition: none;
+  }
+}
+
+:where(.controls) .check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:where(.controls) .check input[type="checkbox"]:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:where(.controls) .check input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* 정보 화면 등의 값 글자 */
+:where(.controls) .value {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+:where(.controls) .muted {
+  color: var(--sub);
+}
+
+/* 스크롤 막대 */
+.settings ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.settings ::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: #3a3e48 padding-box;
+}
+
+.settings ::-webkit-scrollbar-track {
+  background: transparent;
+}

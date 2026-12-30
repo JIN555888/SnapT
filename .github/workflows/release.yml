@@ -5,7 +5,8 @@ name: 배포 빌드
 
 on:
   push:
-    tags: ['v*']
+    # 2.0 미리보기(v2.0.0-alpha.1 처럼 '-' 가 붙은 태그)는 build-v2.yml 이 맡는다
+    tags: ['v*', '!v*-*']
   workflow_dispatch:
 
 permissions:
@@ -28,11 +29,16 @@ jobs:
       - name: 버전 읽기
         id: version
         shell: pwsh
+        # 태그 이름은 스크립트에 직접 넣지 않고 환경 변수로만 읽는다(태그 글자가 명령으로 해석되지 않게)
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
         run: |
           [xml]$xml = Get-Content SnapTranslate.csproj -Encoding UTF8
           $version = ($xml.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ } | Select-Object -First 1)
-          if ("${{ github.ref_type }}" -eq 'tag' -and "v$version" -ne "${{ github.ref_name }}") {
-            throw "태그(${{ github.ref_name }})와 csproj 버전(v$version)이 다릅니다."
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw "csproj 버전 형식이 올바르지 않습니다: $version" }
+          if ($env:REF_TYPE -eq 'tag' -and "v$version" -ne $env:TAG) {
+            throw "태그($env:TAG)와 csproj 버전(v$version)이 다릅니다."
           }
           "version=$version" >> $env:GITHUB_OUTPUT
 
@@ -103,8 +109,9 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
         run: |
-          $tag = '${{ github.ref_name }}'
+          $tag = $env:TAG
           $zips = (Get-ChildItem release/*.zip).FullName
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) {

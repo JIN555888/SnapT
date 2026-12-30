@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- 메뉴 막대 프로그램이라 Dock 에 아이콘을 두지 않는다. 실행 중에도 숨기지만, 여기 없으면 시작하는 순간 잠깐 보인다 -->
+	<key>LSUIElement</key>
+	<true/>
+</dict>
+</plist>
